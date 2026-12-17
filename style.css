@@ -1,0 +1,83 @@
+* { box-sizing: border-box; }
+
+:root {
+  --pink: #ff5d86;
+  --deep: #c83262;
+  --text: #633847;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at top left, #ffe0e9, transparent 45%),
+              linear-gradient(135deg, #fff6f8, #ffe8ef);
+  color: var(--text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  overflow-x: hidden;
+}
+
+.card {
+  width: min(100%, 470px);
+  padding: clamp(26px, 7vw, 46px) clamp(20px, 6vw, 42px);
+  text-align: center;
+  background: rgba(255,255,255,.88);
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 30px;
+  box-shadow: 0 20px 60px rgba(180, 67, 105, .15);
+  position: relative;
+}
+
+.sparkles { color: #f3a2b9; letter-spacing: 5px; font-size: 17px; }
+.heart { font-size: clamp(58px, 15vw, 76px); margin: 14px 0 6px; animation: beat 1.2s infinite; }
+.eyebrow { margin: 0 0 8px; color: #bd7890; font-size: .9rem; letter-spacing: .08em; }
+h1 { margin: 0; color: var(--deep); font-size: clamp(2rem, 9vw, 3rem); line-height: 1.12; }
+.message { max-width: 330px; margin: 18px auto 28px; line-height: 1.65; color: #805b68; font-size: 1rem; }
+
+.buttons {
+  min-height: 58px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  position: relative;
+}
+
+button {
+  border: 0;
+  border-radius: 999px;
+  min-height: 50px;
+  padding: 13px 28px;
+  font: inherit;
+  font-weight: 750;
+  font-size: 1rem;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform .18s ease, box-shadow .18s ease, left .2s ease, top .2s ease;
+}
+
+button:focus-visible { outline: 3px solid #8b3e5a; outline-offset: 4px; }
+.yes-button { color: white; background: linear-gradient(135deg, #ff7195, #ed4778); box-shadow: 0 8px 18px #f7a4bb80; }
+.yes-button:hover { transform: translateY(-2px) scale(1.04); }
+.no-button { color: #9c6275; background: #fff0f4; border: 1px solid #f6cfda; }
+.hint { margin: 22px 0 0; color: #bd8296; font-size: .86rem; }
+
+.success { margin-top: 25px; animation: pop .45s ease both; }
+.success-heart { font-size: 56px; }
+.success h2 { color: var(--deep); font-size: 2rem; margin: 5px 0 8px; }
+.success p { margin: 8px 0; line-height: 1.5; }
+.success .small { color: #bd7890; font-size: .9rem; }
+.hidden { display: none; }
+footer { margin-top: 20px; color: #bd8296; font-size: .8rem; }
+
+@keyframes beat { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+@keyframes pop { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: scale(1); } }
+
+@media (max-width: 380px) {
+  .card { border-radius: 24px; }
+  button { padding: 12px 23px; }
+}
